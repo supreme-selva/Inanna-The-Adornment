@@ -38,8 +38,14 @@ async function loadSiteContent() {
 function applyContentToDOM() {
   document.querySelectorAll('[data-edit-key]').forEach(el => {
     const key = el.getAttribute('data-edit-key');
-    if (!(key in siteContent)) return;
     const type = el.getAttribute('data-edit-type') || 'text';
+
+    // Store the HTML default as fallback (only once)
+    if (type === 'image' && el.tagName === 'IMG' && !el.dataset.defaultSrc) {
+      el.dataset.defaultSrc = el.src;
+    }
+
+    if (!(key in siteContent)) return;
     const val = siteContent[key];
     applyValueToEl(el, type, val);
   });

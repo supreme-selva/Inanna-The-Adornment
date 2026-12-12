@@ -38,8 +38,12 @@ async function init() {
   setState('cart', loadCart());
   setState('wishlist', loadWishlist());
   setState('userProfile', loadProfile());
-  
-  const products = await loadProducts();
+
+  // Run content + products fetch in parallel — faster overall
+  const [products] = await Promise.all([
+    loadProducts(),
+    applySavedContent(),   // loads Supabase content ASAP, reduces flash
+  ]);
   setState('products', products);
   
   initCart();
@@ -55,9 +59,6 @@ async function init() {
   updateCartUI();
   updateWishlistUI();
   populateCheckoutForm();
-
-  // Apply saved content for EVERYONE (images, text overrides from Supabase)
-  await applySavedContent();
 
   // Editor overlays: only for admins who clicked "Edit Site"
   await initEditor();

@@ -34,11 +34,22 @@ export async function loadProducts() {
       .order('created_at', { ascending: false });
     
     if (error) throw error;
-    return data && data.length > 0 ? data : FALLBACK_PRODUCTS;
+    if (data && data.length > 0) return data.map(normalizeProduct);
+    return FALLBACK_PRODUCTS;
   } catch (err) {
     console.warn('Supabase unavailable, using fallback products:', err);
     return FALLBACK_PRODUCTS;
   }
+}
+
+function normalizeProduct(p) {
+  return {
+    ...p,
+    originalPrice: p.original_price ?? p.originalPrice ?? 0,
+    inStock: p.in_stock ?? p.inStock ?? true,
+    images: p.images || [],
+    display_mode: p.display_mode || 'single',
+  };
 }
 
 export async function getProductById(id) {
@@ -50,7 +61,7 @@ export async function getProductById(id) {
       .single();
     
     if (error) throw error;
-    return data;
+    return normalizeProduct(data);
   } catch (err) {
     console.warn('Could not load product:', err);
     return FALLBACK_PRODUCTS.find(p => p.id === id);
