@@ -10,6 +10,7 @@ import { initCheckout, populateCheckoutForm } from './checkout.js';
 import { renderProductPage } from './pages/product.js';
 import { applyCollectionPageMeta } from './pages/collection.js';
 import { initEditor } from './editor/editor-init.js';
+import { applySavedContent } from './editor/editor-text.js';
 
 window.addToCart = addToCart;
 window.removeFromCart = removeFromCart;
@@ -55,7 +56,10 @@ async function init() {
   updateWishlistUI();
   populateCheckoutForm();
 
-  // Editor: activates only if admin is logged in, zero cost otherwise
+  // Apply saved content for EVERYONE (images, text overrides from Supabase)
+  await applySavedContent();
+
+  // Editor overlays: only for admins who clicked "Edit Site"
   await initEditor();
 }
 

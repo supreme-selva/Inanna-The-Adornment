@@ -7,9 +7,18 @@ const SUPABASE_BASE = 'https://uiwrfualldwkczbiwpco.supabase.co/storage/v1/objec
 let siteContent = {};
 let selectedImageUrl = '';
 
-export async function initTextEditor() {
+// Called for EVERYONE on every page load — applies saved content to DOM
+export async function applySavedContent() {
   await loadSiteContent();
   applyContentToDOM();
+}
+
+// Called only for admins in edit mode — adds edit overlays on top
+export async function initTextEditor() {
+  if (!Object.keys(siteContent).length) {
+    await loadSiteContent();
+    applyContentToDOM();
+  }
   wrapEditableElements();
 }
 
