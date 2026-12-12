@@ -335,7 +335,6 @@ async function saveSiteContent(key, value) {
   siteContent[key] = value;
   const { error } = await supabase
     .from('site_config')
-    .update({ value: siteContent })
-    .eq('key', 'site_content');
+    .upsert({ key: 'site_content', value: siteContent }, { onConflict: 'key' });
   if (error) throw error;
 }
