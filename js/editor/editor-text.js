@@ -49,6 +49,35 @@ function wrapEditableElements() {
   document.querySelectorAll('[data-edit-key]').forEach(el => {
     if (el.closest('.editable-wrap')) return;
 
+    const isCollectionTileImg = el.closest('.collection-tile') && el.tagName === 'IMG';
+
+    // Collection tile images: don't wrap (breaks CSS positioning).
+    // Instead add an edit button overlay directly on the tile.
+    if (isCollectionTileImg) {
+      const tile = el.closest('.collection-tile');
+      if (tile.querySelector('.tile-edit-btn')) return; // already added
+
+      const btn = document.createElement('button');
+      btn.className = 'tile-edit-btn';
+      btn.innerHTML = '<i class="fas fa-pen"></i>';
+      btn.title = `Edit: ${el.getAttribute('data-edit-label') || el.getAttribute('data-edit-key')}`;
+      tile.appendChild(btn);
+
+      btn.addEventListener('click', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        openTextEditPanel(el);
+      });
+
+      // Block tile navigation in edit mode
+      tile.addEventListener('click', e => {
+        e.preventDefault();
+        e.stopPropagation();
+      }, { capture: true });
+
+      return;
+    }
+
     const isBlock = window.getComputedStyle(el).display !== 'inline';
     const wrap = document.createElement('div');
     wrap.className = `editable-wrap${isBlock ? ' block' : ''}`;

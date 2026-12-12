@@ -577,3 +577,28 @@ body.editor-active { padding-top: 44px; }
 .ip-product-grid::-webkit-scrollbar { width: 4px; }
 .ip-product-grid::-webkit-scrollbar-track { background: var(--bone); }
 .ip-product-grid::-webkit-scrollbar-thumb { background: var(--line); }
+
+/* ── Collection tile edit button ──────────────────────────── */
+.collection-tile { position: relative; }
+
+.tile-edit-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+  width: 32px;
+  height: 32px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity .2s;
+  pointer-events: all;
+}
+.collection-tile:hover .tile-edit-btn { opacity: 1; }
