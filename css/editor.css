@@ -477,3 +477,103 @@ body.editor-active { padding-top: 44px; }
 .editable-wrap.editor-paused:hover > * { outline: none; }
 .editable-wrap.editor-paused:hover { outline: none; }
 .editable-product.editor-paused .edit-card-overlay { display: none !important; }
+
+/* ── Image Picker Panel ───────────────────────────────────── */
+.ip-category-tabs {
+  display: flex;
+  gap: .4rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.ip-cat-tab {
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: .35rem .8rem;
+  border: 1px solid var(--line);
+  background: var(--bone);
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: all .15s;
+}
+.ip-cat-tab.active,
+.ip-cat-tab:hover {
+  border-color: var(--accent);
+  background: var(--white);
+  color: var(--accent);
+}
+
+.ip-current {
+  margin-bottom: 1rem;
+}
+
+.ip-product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: .6rem;
+  max-height: 420px;
+  overflow-y: auto;
+  padding-right: .25rem;
+}
+
+.ip-product-item {
+  display: flex;
+  gap: .6rem;
+  align-items: center;
+  padding: .5rem;
+  border: 1.5px solid var(--line);
+  cursor: pointer;
+  transition: all .15s;
+  background: var(--white);
+}
+.ip-product-item:hover {
+  border-color: var(--accent);
+  background: var(--bone);
+}
+.ip-product-item.selected {
+  border-color: var(--accent);
+  background: #fdf8f2;
+}
+.ip-product-item.selected::after {
+  content: '\f00c';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  font-size: 10px;
+  color: var(--accent);
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.ip-product-item img {
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+}
+.ip-product-label {
+  flex: 1;
+  min-width: 0;
+}
+.ip-product-label strong {
+  display: block;
+  font-size: 11px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.3;
+  margin-bottom: .2rem;
+}
+.ip-product-label span {
+  font-size: 10px;
+  color: var(--ink-3);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+/* scrollbar styling for product grid */
+.ip-product-grid::-webkit-scrollbar { width: 4px; }
+.ip-product-grid::-webkit-scrollbar-track { background: var(--bone); }
+.ip-product-grid::-webkit-scrollbar-thumb { background: var(--line); }

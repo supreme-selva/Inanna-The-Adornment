@@ -1,7 +1,11 @@
 import { supabase } from '../supabase-client.js';
+import { state } from '../state-manager.js';
 import { openPanel, showEditorToast } from './editor-panel.js';
 
+const SUPABASE_BASE = 'https://uiwrfualldwkczbiwpco.supabase.co/storage/v1/object/public/inanna-products';
+
 let siteContent = {};
+let selectedImageUrl = '';
 
 export async function initTextEditor() {
   await loadSiteContent();
@@ -28,16 +32,7 @@ function applyContentToDOM() {
     if (!(key in siteContent)) return;
     const type = el.getAttribute('data-edit-type') || 'text';
     const val = siteContent[key];
-    if (type === 'image') {
-      if (el.tagName === 'IMG') el.src = val;
-    } else if (type === 'richtext') {
-      el.innerHTML = val;
-    } else if (type === 'list') {
-      const items = Array.isArray(val) ? val : [];
-      el.innerHTML = items.map(it => `<li>${it}</li>`).join('');
-    } else {
-      el.textContent = val;
-    }
+    applyValueToEl(el, type, val);
   });
 }
 
@@ -64,46 +59,202 @@ function openTextEditPanel(el) {
   const key = el.getAttribute('data-edit-key');
   const type = el.getAttribute('data-edit-type') || 'text';
   const label = el.getAttribute('data-edit-label') || key;
-  const currentValue = siteContent[key] ?? getElValue(el, type);
 
-  const bodyHTML = buildTextFormHTML(type, currentValue, label);
+  // Collection tile images → product picker
+  if (type === 'image' && key.startsWith('collection.') && key.endsWith('.tileImage')) {
+    const category = key.split('.')[1]; // e.g. 'necklaces'
+    openCollectionTileImagePanel(el, key, label, category);
+    return;
+  }
+
+  // Other images → product image picker with carousel/single
+  if (type === 'image') {
+    openImagePickerPanel(el, key, label);
+    return;
+  }
+
+  const currentValue = siteContent[key] ?? getElValue(el, type);
 
   openPanel({
     title: `Edit: ${label}`,
-    bodyHTML,
+    bodyHTML: buildTextFormHTML(type, currentValue, label),
     onSave: async () => {
       const newValue = getFormValue(type);
       await saveSiteContent(key, newValue);
       applyValueToEl(el, type, newValue);
-      showEditorToast('Content saved!');
+      showEditorToast('Saved!');
     }
   });
+
+  wireListEvents(type);
 }
 
-function buildTextFormHTML(type, currentValue, label) {
-  if (type === 'image') {
+// ── Image picker panel (hero + feature images) ─────────────────
+function openImagePickerPanel(el, key, label) {
+  const products = state.products || [];
+  const categories = ['all', 'necklaces', 'earrings', 'cuffs', 'rings', 'bracelets'];
+  const currentUrl = siteContent[key] ?? (el.tagName === 'IMG' ? el.src : '');
+  selectedImageUrl = currentUrl;
+
+  let activeCategory = 'all';
+
+  function buildPickerBody(cat) {
+    const filtered = cat === 'all' ? products : products.filter(p => p.category === cat);
     return `
-      <div style="margin-bottom:1rem;">
-        <img id="epTextImagePreview" src="${currentValue || ''}"
-             style="max-width:100%;max-height:200px;object-fit:contain;border:1px solid var(--line);display:${currentValue ? 'block' : 'none'};margin-bottom:.75rem;" />
+      <p style="font-size:11px;color:var(--ink-3);margin-bottom:1rem;">
+        Choose a product image from your catalog. All images come from Supabase.
+      </p>
+
+      <div class="ip-category-tabs">
+        ${categories.map(c => `
+          <button class="ip-cat-tab ${c === cat ? 'active' : ''}" data-cat="${c}">
+            ${c === 'all' ? 'All' : c.charAt(0).toUpperCase() + c.slice(1)}
+          </button>
+        `).join('')}
       </div>
-      <div class="form-group">
-        <label class="form-label">Image URL</label>
-        <input type="text" class="form-control" id="epTextValue" value="${currentValue || ''}" placeholder="https://..." />
-        <p style="font-size:10px;color:var(--ink-3);margin-top:.4rem;">Paste a Supabase image URL or any public image URL</p>
+
+      ${currentUrl ? `
+        <div class="ip-current">
+          <span class="ep-section-label" style="margin-top:0;">Current image</span>
+          <img src="${currentUrl}" style="width:80px;height:80px;object-fit:cover;border:2px solid var(--accent);" />
+        </div>
+      ` : ''}
+
+      <span class="ep-section-label">Pick from catalog</span>
+      <div class="ip-product-grid" id="ipProductGrid">
+        ${filtered.length === 0
+          ? '<p style="color:var(--ink-3);font-size:12px;">No products found</p>'
+          : filtered.map(p => {
+              const imgs = (p.images && p.images.length) ? p.images : [p.image];
+              return imgs.map((src, i) => `
+                <div class="ip-product-item ${src === selectedImageUrl ? 'selected' : ''}" data-url="${src}">
+                  <img src="${src}" alt="${p.name}" />
+                  <div class="ip-product-label">
+                    <strong>${p.name}</strong>
+                    <span>${p.category}${imgs.length > 1 ? ` · img ${i + 1}` : ''}</span>
+                  </div>
+                </div>
+              `).join('');
+            }).join('')
+        }
       </div>
     `;
   }
 
+  openPanel({
+    title: `Edit image: ${label}`,
+    bodyHTML: buildPickerBody(activeCategory),
+    onSave: async () => {
+      if (!selectedImageUrl) throw new Error('Select an image first');
+      await saveSiteContent(key, selectedImageUrl);
+      applyValueToEl(el, 'image', selectedImageUrl);
+      showEditorToast('Image updated!');
+    }
+  });
+
+  wireImagePickerEvents(buildPickerBody, (cat) => { activeCategory = cat; });
+}
+
+// ── Collection tile panel — pick a product as the tile face ────
+function openCollectionTileImagePanel(el, key, label, category) {
+  const products = state.products || [];
+  const categories = ['all', 'necklaces', 'earrings', 'cuffs', 'rings', 'bracelets'];
+  const currentUrl = siteContent[key] ?? (el.tagName === 'IMG' ? el.src : '');
+  selectedImageUrl = currentUrl;
+
+  let activeCategory = category !== 'all' ? category : 'all';
+
+  function buildBody(cat) {
+    const filtered = cat === 'all' ? products : products.filter(p => p.category === cat);
+    return `
+      <p style="font-size:11px;color:var(--ink-3);margin-bottom:1rem;">
+        Choose a product — its main image will become the face of the <strong>${label}</strong> tile.
+      </p>
+
+      <div class="ip-category-tabs">
+        ${categories.map(c => `
+          <button class="ip-cat-tab ${c === cat ? 'active' : ''}" data-cat="${c}">
+            ${c === 'all' ? 'All' : c.charAt(0).toUpperCase() + c.slice(1)}
+          </button>
+        `).join('')}
+      </div>
+
+      ${currentUrl ? `
+        <div class="ip-current">
+          <span class="ep-section-label" style="margin-top:0;">Current tile image</span>
+          <img src="${currentUrl}" style="width:80px;height:80px;object-fit:cover;border:2px solid var(--accent);" />
+        </div>
+      ` : ''}
+
+      <span class="ep-section-label">Choose product</span>
+      <div class="ip-product-grid" id="ipProductGrid">
+        ${filtered.length === 0
+          ? '<p style="color:var(--ink-3);font-size:12px;">No products found</p>'
+          : filtered.map(p => `
+              <div class="ip-product-item ${p.image === selectedImageUrl ? 'selected' : ''}" data-url="${p.image}">
+                <img src="${p.image}" alt="${p.name}" />
+                <div class="ip-product-label">
+                  <strong>${p.name}</strong>
+                  <span>${p.category} · ₹${p.price}</span>
+                </div>
+              </div>
+            `).join('')
+        }
+      </div>
+    `;
+  }
+
+  openPanel({
+    title: label,
+    bodyHTML: buildBody(activeCategory),
+    onSave: async () => {
+      if (!selectedImageUrl) throw new Error('Select a product first');
+      await saveSiteContent(key, selectedImageUrl);
+      applyValueToEl(el, 'image', selectedImageUrl);
+      showEditorToast('Tile image updated!');
+    }
+  });
+
+  wireImagePickerEvents(buildBody, (cat) => { activeCategory = cat; });
+}
+
+// ── Shared wiring for image picker panels ──────────────────────
+function wireImagePickerEvents(buildBodyFn, onCategoryChange) {
+  const body = document.getElementById('epBody');
+  if (!body) return;
+
+  body.addEventListener('click', e => {
+    // Category tab click
+    const tab = e.target.closest('.ip-cat-tab');
+    if (tab) {
+      const cat = tab.dataset.cat;
+      onCategoryChange(cat);
+      body.innerHTML = buildBodyFn(cat);
+      wireImagePickerEvents(buildBodyFn, onCategoryChange);
+      return;
+    }
+
+    // Product item click
+    const item = e.target.closest('.ip-product-item');
+    if (item) {
+      selectedImageUrl = item.dataset.url;
+      body.querySelectorAll('.ip-product-item').forEach(i => i.classList.remove('selected'));
+      item.classList.add('selected');
+    }
+  });
+}
+
+// ── Text / list / richtext form helpers ───────────────────────
+function buildTextFormHTML(type, currentValue, label) {
   if (type === 'list') {
     const items = Array.isArray(currentValue) ? currentValue : [];
     return `
       <p style="font-size:11px;color:var(--ink-3);margin-bottom:1rem;">One item per line</p>
       <div id="epListItems">
-        ${items.map((item, i) => `
+        ${items.map((item) => `
           <div class="form-group" style="display:flex;gap:.5rem;align-items:center;">
             <input type="text" class="form-control ep-list-item" value="${item}" />
-            <button type="button" class="upload-preview-remove ep-list-remove" data-index="${i}">
+            <button type="button" class="upload-preview-remove ep-list-remove">
               <i class="fas fa-times"></i>
             </button>
           </div>
@@ -120,7 +271,7 @@ function buildTextFormHTML(type, currentValue, label) {
       <div class="form-group">
         <label class="form-label">${label}</label>
         <textarea class="form-control" id="epTextValue" rows="5">${currentValue || ''}</textarea>
-        <p style="font-size:10px;color:var(--ink-3);margin-top:.4rem;">HTML tags allowed (e.g. &lt;span class="gold-text"&gt;text&lt;/span&gt;)</p>
+        <p style="font-size:10px;color:var(--ink-3);margin-top:.4rem;">HTML tags allowed</p>
       </div>
     `;
   }
@@ -133,49 +284,29 @@ function buildTextFormHTML(type, currentValue, label) {
   `;
 }
 
-function wireTextForm(type) {
-  if (type === 'image') {
-    document.getElementById('epTextValue')?.addEventListener('input', e => {
-      const preview = document.getElementById('epTextImagePreview');
-      if (preview) {
-        preview.src = e.target.value;
-        preview.style.display = e.target.value ? 'block' : 'none';
-      }
-    });
-  }
-
-  if (type === 'list') {
-    document.getElementById('epListItems')?.addEventListener('click', e => {
-      if (e.target.closest('.ep-list-remove')) {
-        e.target.closest('.form-group').remove();
-      }
-    });
-    document.getElementById('epAddListItem')?.addEventListener('click', () => {
-      const container = document.getElementById('epListItems');
-      const div = document.createElement('div');
-      div.className = 'form-group';
-      div.style.cssText = 'display:flex;gap:.5rem;align-items:center;';
-      div.innerHTML = `
-        <input type="text" class="form-control ep-list-item" value="" />
-        <button type="button" class="upload-preview-remove ep-list-remove">
-          <i class="fas fa-times"></i>
-        </button>
-      `;
-      container.appendChild(div);
-      div.querySelector('input').focus();
-    });
-  }
+function wireListEvents(type) {
+  if (type !== 'list') return;
+  document.getElementById('epListItems')?.addEventListener('click', e => {
+    if (e.target.closest('.ep-list-remove')) e.target.closest('.form-group').remove();
+  });
+  document.getElementById('epAddListItem')?.addEventListener('click', () => {
+    const container = document.getElementById('epListItems');
+    const div = document.createElement('div');
+    div.className = 'form-group';
+    div.style.cssText = 'display:flex;gap:.5rem;align-items:center;';
+    div.innerHTML = `
+      <input type="text" class="form-control ep-list-item" value="" />
+      <button type="button" class="upload-preview-remove ep-list-remove"><i class="fas fa-times"></i></button>
+    `;
+    container.appendChild(div);
+    div.querySelector('input').focus();
+  });
 }
-
-// Called after openPanel to wire dynamic events
-const _origOpenPanel = openPanel;
-export { wireTextForm };
 
 function getFormValue(type) {
   if (type === 'list') {
     return Array.from(document.querySelectorAll('.ep-list-item'))
-      .map(input => input.value.trim())
-      .filter(Boolean);
+      .map(i => i.value.trim()).filter(Boolean);
   }
   return document.getElementById('epTextValue')?.value || '';
 }
