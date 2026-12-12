@@ -46,37 +46,27 @@ function applyContentToDOM() {
 }
 
 function wrapEditableElements() {
+  // Handle collection tiles as a unit — one edit button per tile
+  document.querySelectorAll('.collection-tile').forEach(tile => {
+    if (tile.querySelector('.tile-edit-btn')) return;
+
+    const btn = document.createElement('button');
+    btn.className = 'tile-edit-btn';
+    btn.innerHTML = '<i class="fas fa-pen"></i>';
+    btn.title = 'Edit this collection tile';
+    tile.appendChild(btn);
+
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      openCollectionTilePanel(tile);
+    });
+  });
+
+  // All other editable elements (non-tile)
   document.querySelectorAll('[data-edit-key]').forEach(el => {
     if (el.closest('.editable-wrap')) return;
-
-    const isCollectionTileImg = el.closest('.collection-tile') && el.tagName === 'IMG';
-
-    // Collection tile images: don't wrap (breaks CSS positioning).
-    // Instead add an edit button overlay directly on the tile.
-    if (isCollectionTileImg) {
-      const tile = el.closest('.collection-tile');
-      if (tile.querySelector('.tile-edit-btn')) return; // already added
-
-      const btn = document.createElement('button');
-      btn.className = 'tile-edit-btn';
-      btn.innerHTML = '<i class="fas fa-pen"></i>';
-      btn.title = `Edit: ${el.getAttribute('data-edit-label') || el.getAttribute('data-edit-key')}`;
-      tile.appendChild(btn);
-
-      btn.addEventListener('click', e => {
-        e.preventDefault();
-        e.stopPropagation();
-        openTextEditPanel(el);
-      });
-
-      // Block tile navigation in edit mode
-      tile.addEventListener('click', e => {
-        e.preventDefault();
-        e.stopPropagation();
-      }, { capture: true });
-
-      return;
-    }
+    if (el.closest('.collection-tile')) return; // handled above
 
     const isBlock = window.getComputedStyle(el).display !== 'inline';
     const wrap = document.createElement('div');
@@ -125,6 +115,133 @@ function openTextEditPanel(el) {
   });
 
   wireListEvents(type);
+}
+
+// ── Collection tile unified editor ────────────────────────────
+function openCollectionTilePanel(tile) {
+  const products = state.products || [];
+  const categories = ['all', 'necklaces', 'earrings', 'cuffs', 'rings', 'bracelets'];
+
+  // Collect all editable fields inside this tile
+  const fields = {};
+  tile.querySelectorAll('[data-edit-key]').forEach(el => {
+    const key = el.getAttribute('data-edit-key');
+    const type = el.getAttribute('data-edit-type') || 'text';
+    const label = el.getAttribute('data-edit-label') || key;
+    fields[key] = { el, type, label };
+  });
+
+  // Find the image key and category from the tile
+  const imgKey = Object.keys(fields).find(k => fields[k].type === 'image');
+  const tileCategory = tile.dataset.category || 'all';
+  const currentImgUrl = imgKey ? (siteContent[imgKey] ?? fields[imgKey].el.src) : '';
+  selectedImageUrl = currentImgUrl;
+
+  let activeCategory = tileCategory !== 'all' ? tileCategory : 'all';
+
+  function buildBody(cat) {
+    const filtered = cat === 'all' ? products : products.filter(p => p.category === cat);
+
+    const textFields = Object.entries(fields)
+      .filter(([, f]) => f.type === 'text')
+      .map(([key, f]) => `
+        <div class="form-group">
+          <label class="form-label">${f.label}</label>
+          <input type="text" class="form-control tile-field-input"
+                 data-key="${key}"
+                 value="${(siteContent[key] ?? f.el.textContent).trim()}" />
+        </div>
+      `).join('');
+
+    return `
+      ${textFields ? `
+        <span class="ep-section-label" style="margin-top:0;">Text</span>
+        ${textFields}
+      ` : ''}
+
+      <span class="ep-section-label">Tile Image — choose from catalog</span>
+      <div class="ip-category-tabs">
+        ${categories.map(c => `
+          <button class="ip-cat-tab ${c === cat ? 'active' : ''}" data-cat="${c}">
+            ${c === 'all' ? 'All' : c.charAt(0).toUpperCase() + c.slice(1)}
+          </button>
+        `).join('')}
+      </div>
+
+      ${currentImgUrl ? `
+        <div style="margin-bottom:.75rem;">
+          <img src="${selectedImageUrl || currentImgUrl}"
+               id="tileCurrentImg"
+               style="width:80px;height:80px;object-fit:cover;border:2px solid var(--accent);" />
+        </div>
+      ` : ''}
+
+      <div class="ip-product-grid" id="ipProductGrid">
+        ${filtered.length === 0
+          ? '<p style="color:var(--ink-3);font-size:12px;">No products found</p>'
+          : filtered.map(p => `
+              <div class="ip-product-item ${p.image === selectedImageUrl ? 'selected' : ''}" data-url="${p.image}">
+                <img src="${p.image}" alt="${p.name}" />
+                <div class="ip-product-label">
+                  <strong>${p.name}</strong>
+                  <span>${p.category} · ₹${p.price}</span>
+                </div>
+              </div>
+            `).join('')
+        }
+      </div>
+    `;
+  }
+
+  openPanel({
+    title: 'Edit Collection Tile',
+    bodyHTML: buildBody(activeCategory),
+    onSave: async () => {
+      // Save text fields
+      document.querySelectorAll('.tile-field-input').forEach(input => {
+        const key = input.dataset.key;
+        const val = input.value.trim();
+        siteContent[key] = val;
+        if (fields[key]) applyValueToEl(fields[key].el, 'text', val);
+      });
+
+      // Save image
+      if (imgKey && selectedImageUrl) {
+        siteContent[imgKey] = selectedImageUrl;
+        applyValueToEl(fields[imgKey].el, 'image', selectedImageUrl);
+      }
+
+      const { error } = await supabase
+        .from('site_config')
+        .upsert({ key: 'site_content', value: siteContent }, { onConflict: 'key' });
+
+      if (error) throw error;
+      showEditorToast('Tile updated!');
+    }
+  });
+
+  // Wire category tabs and product picker
+  const body = document.getElementById('epBody');
+  if (!body) return;
+
+  body.addEventListener('click', e => {
+    const tab = e.target.closest('.ip-cat-tab');
+    if (tab) {
+      activeCategory = tab.dataset.cat;
+      body.innerHTML = buildBody(activeCategory);
+      body.addEventListener('click', arguments.callee);
+      return;
+    }
+
+    const item = e.target.closest('.ip-product-item');
+    if (item) {
+      selectedImageUrl = item.dataset.url;
+      body.querySelectorAll('.ip-product-item').forEach(i => i.classList.remove('selected'));
+      item.classList.add('selected');
+      const preview = document.getElementById('tileCurrentImg');
+      if (preview) preview.src = selectedImageUrl;
+    }
+  });
 }
 
 // ── Image picker panel (hero + feature images) ─────────────────
