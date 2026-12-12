@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff5e0" />
+      <stop offset="35%" stop-color="#e5c995" />
+      <stop offset="70%" stop-color="#b68b4a" />
+      <stop offset="100%" stop-color="#845e2a" />
+    </linearGradient>
+    <radialGradient id="wineGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#3d1428" />
+      <stop offset="70%" stop-color="#230916" />
+      <stop offset="100%" stop-color="#14040c" />
+    </radialGradient>
+  </defs>
+  <!-- Background Seal Circle -->
+  <circle cx="50" cy="50" r="48" fill="url(#wineGrad)" stroke="url(#goldGrad)" stroke-width="2.2" />
+  <circle cx="50" cy="50" r="43" fill="none" stroke="url(#goldGrad)" stroke-width="0.8" stroke-dasharray="2.5 1.5" opacity="0.75" />
+  
+  <!-- Inanna 4-Point Star / Celestial Emblem -->
+  <path d="M50 18 Q50 42 26 50 Q50 58 50 82 Q50 58 74 50 Q50 42 50 18 Z" fill="url(#goldGrad)" />
+  
+  <!-- Diagonal Subtle Facet Star -->
+  <path d="M50 33 Q50 45 38 50 Q50 55 50 67 Q50 55 62 50 Q50 45 50 33 Z" fill="#fff2d6" opacity="0.6" transform="rotate(45 50 50)" />
+  
+  <!-- Center Core Diamond Gem -->
+  <circle cx="50" cy="50" r="3.2" fill="#fffdfa" />
+  
+  <!-- Delicate Pinpoint Accents -->
+  <circle cx="50" cy="24" r="1.2" fill="#fff2d6" />
+  <circle cx="50" cy="76" r="1.2" fill="#fff2d6" />
+  <circle cx="24" cy="50" r="1.2" fill="#fff2d6" />
+  <circle cx="76" cy="50" r="1.2" fill="#fff2d6" />
+</svg>

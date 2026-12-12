@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inanna Admin</title>
+  <link rel="icon" type="image/png" href="https://img.icons8.com/parakeet-line/48/D4AF37/diamond.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="admin-login-page">
+
+  <div class="login-wrap">
+    <div class="login-brand">
+      <h1>Inanna</h1>
+      <span>Admin Panel</span>
+    </div>
+
+    <form class="login-form" id="loginForm">
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-control" id="adminPassword" placeholder="Enter admin password" required autofocus />
+      </div>
+      <p class="login-error" id="loginError"></p>
+      <button type="submit" class="btn-gold" style="width:100%;justify-content:center;">
+        Enter Dashboard
+      </button>
+    </form>
+  </div>
+
+  <script type="module" src="js/admin-auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inanna</title>
+  <meta name="description" content="Inanna anti-tarnish 18K gold plated jewellery." />
+  <link rel="icon" type="image/png" href="https://img.icons8.com/parakeet-line/48/D4AF37/diamond.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/editor.css" />
+</head>
+<body class="product-page">
+  <div class="announcement-bar"><div class="container"><div class="announcement-slider"><div class="announcement-item"><span>FREE PAN-INDIA SHIPPING ON ORDERS ABOVE ₹999</span></div></div></div></div>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="brand-logo-wrap">
+          <div class="brand-logo-text">Inanna</div>
+        </a>
+        <ul class="nav-links">
+          <li><a href="collection.html?category=necklaces" class="nav-link">Necklaces</a></li>
+          <li><a href="collection.html?category=earrings" class="nav-link">Earrings</a></li>
+          <li><a href="collection.html?category=rings" class="nav-link">Rings</a></li>
+          <li><a href="collection.html?category=bracelets" class="nav-link">Bracelets</a></li>
+          <li><a href="collection.html?category=cuffs" class="nav-link">Cuffs</a></li>
+        </ul>
+        <div class="header-actions">
+          <button class="action-btn" id="wishlistCounterBtn" title="Wishlist"><i class="far fa-heart"></i></button>
+          <button class="action-btn" id="cartTriggerBtn" title="Shopping Bag">
+            <i class="fas fa-shopping-bag"></i>
+            <span class="cart-counter" id="cartCounter" style="display:none;">0</span>
+          </button>
+          <button class="nav-hamburger" id="navHamburger" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile nav drawer -->
+  <div class="nav-drawer-backdrop" id="navDrawerBackdrop"></div>
+  <nav class="nav-drawer" id="navDrawer" aria-label="Mobile navigation">
+    <div class="nav-drawer-head">
+      <div class="brand-logo-text" style="font-size:20px">Inanna</div>
+      <button class="nav-drawer-close" id="navDrawerClose" aria-label="Close menu">&times;</button>
+    </div>
+    <ul class="nav-drawer-links">
+      <li><a href="collection.html?category=necklaces">Necklaces</a></li>
+      <li><a href="collection.html?category=earrings">Earrings</a></li>
+      <li><a href="collection.html?category=rings">Rings</a></li>
+      <li><a href="collection.html?category=bracelets">Bracelets</a></li>
+      <li><a href="collection.html?category=cuffs">Cuffs</a></li>
+      <li><a href="index.html">Home</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <nav class="pdp-crumbs" id="pdpCrumbs"><a href="index.html">Home</a><span>/</span><a href="collection.html?category=all">Jewellery</a></nav>
+
+    <section class="pdp" id="pdp">
+      <!-- rendered by app.js -->
+    </section>
+
+    <div class="container" id="pdpBelow">
+      <!-- strip + accordions rendered by app.js -->
+    </div>
+
+    <section class="pdp-related" id="pdpRelated"></section>
+  </main>
+
+  <footer class="site-footer collection-footer"><div class="container"><div class="footer-bottom"><span>© 2026 Inanna Jewellery</span><a href="index.html#catalog">Browse all collections</a></div></div></footer>
+
+  <!-- Cart drawer (shared) -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header"><h3>Your bag</h3><button class="drawer-close-btn" id="cartCloseBtn">&times;</button></div>
+    <div class="shipping-meter-wrap"><div id="meterText">Add items to unlock <strong>free shipping</strong></div><div class="meter-progress"><div class="meter-fill" id="meterFill" style="width:0%;"></div></div></div>
+    <div class="drawer-body" id="cartItemsList"></div>
+    <div class="drawer-footer">
+      <label class="gift-wrap-toggle"><input type="checkbox" id="giftWrapCheckbox" /><span>Add gift box packaging (+₹49)</span></label>
+      <div class="summary-row"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+      <div class="summary-row"><span>Delivery</span><span id="cartShipping">₹79</span></div>
+      <div class="summary-row total"><span>Total</span><span id="cartTotal">₹0</span></div>
+      <a href="index.html#catalog" class="btn-gold" id="proceedCheckoutBtn" style="width:100%;margin-top:1rem;">Checkout</a>
+    </div>
+  </aside>
+
+  <a href="https://wa.me/919876543210?text=Hi%20Inanna!%20I%20have%20a%20question%20about%20your%20jewellery%20collection." target="_blank" class="floating-whatsapp" title="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

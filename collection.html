@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inanna Collection</title>
+  <meta name="description" content="Explore the Inanna anti-tarnish jewellery collection." />
+  <link rel="icon" type="image/png" href="https://img.icons8.com/parakeet-line/48/D4AF37/diamond.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/editor.css" />
+</head>
+<body class="collection-page">
+  <div class="announcement-bar"><div class="container"><div class="announcement-slider"><div class="announcement-item"><i class="fas fa-sparkles"></i><span>FREE PAN-INDIA SHIPPING ON ORDERS ABOVE ₹999</span></div></div></div></div>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html#hero" class="brand-logo-wrap">
+          <img src="/logo.svg" alt="Inanna" class="brand-logo-img" />
+          <div class="brand-logo-text">Inanna<span>Anti-Tarnish Jewels</span></div>
+        </a>
+        <nav class="collection-breadcrumb"><a href="index.html#catalog"><i class="fas fa-arrow-left"></i> Back to collections</a></nav>
+        <div class="header-actions">
+          <a href="index.html#catalog" class="action-btn" title="Browse collections"><i class="fas fa-grid-2"></i></a>
+          <a href="index.html#hero" class="action-btn" title="Inanna home"><i class="far fa-user"></i></a>
+          <button class="nav-hamburger" id="navHamburger" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile nav drawer -->
+  <div class="nav-drawer-backdrop" id="navDrawerBackdrop"></div>
+  <nav class="nav-drawer" id="navDrawer" aria-label="Mobile navigation">
+    <div class="nav-drawer-head">
+      <div class="brand-logo-text" style="font-size:20px">Inanna</div>
+      <button class="nav-drawer-close" id="navDrawerClose" aria-label="Close menu">&times;</button>
+    </div>
+    <ul class="nav-drawer-links">
+      <li><a href="collection.html?category=necklaces">Necklaces</a></li>
+      <li><a href="collection.html?category=earrings">Earrings</a></li>
+      <li><a href="collection.html?category=rings">Rings</a></li>
+      <li><a href="collection.html?category=bracelets">Bracelets</a></li>
+      <li><a href="collection.html?category=cuffs">Cuffs</a></li>
+      <li><a href="index.html">Home</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="collection-page-hero">
+      <div class="container">
+        <div class="collection-page-hero-inner">
+          <div class="collection-hero-text">
+            <a href="index.html#catalog" class="back-link"><i class="fas fa-arrow-left"></i> All collections</a>
+            <span class="section-tag" id="collectionPageTag">Inanna collection</span>
+            <h1 id="collectionPageTitle">Explore the collection</h1>
+            <p id="collectionPageDescription">Thoughtfully designed anti-tarnish jewellery for everyday wear.</p>
+            <div class="collection-hero-badges">
+              <span class="hero-chip"><i class="fas fa-gem"></i> 18K Heavy Gold PVD</span>
+              <span class="hero-chip"><i class="fas fa-tint-slash"></i> 100% Waterproof</span>
+              <span class="hero-chip"><i class="fas fa-shield-alt"></i> Anti-Tarnish</span>
+              <span class="hero-chip"><i class="fas fa-feather-alt"></i> Hypoallergenic</span>
+            </div>
+          </div>
+          <div class="collection-hero-spotlight">
+            <div class="spotlight-card">
+              <img id="collectionSpotlightImg" src="/assets/IMG_3442.PNG" alt="Featured Jewellery" class="spotlight-img" />
+              <div class="spotlight-floating-tag">
+                <span class="spotlight-title">18K Gold Plated</span>
+                <span class="spotlight-sub">Waterproof • Skin-Safe</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="collection-products catalog-section" id="catalog">
+      <div class="container">
+        <div class="collection-toolbar">
+          <p><strong id="collectionCountLabel">The edit</strong> <span>· Curated for you</span></p>
+          <div class="catalog-search-bar">
+            <div class="search-input-wrap"><i class="fas fa-search search-icon"></i><input type="text" id="catalogSearch" placeholder="Search this collection..." /></div>
+            <div class="sort-select-wrap"><select id="catalogSort"><option value="featured">Featured & Trending</option><option value="price-low">Price: Low to High</option><option value="price-high">Price: High to Low</option><option value="discount">Highest Discount</option></select></div>
+          </div>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer collection-footer"><div class="container"><div class="footer-bottom"><span>© 2026 Inanna Jewellery</span><a href="index.html#catalog">Browse all collections <i class="fas fa-arrow-right"></i></a></div></div></footer>
+
+  <a href="https://wa.me/919876543210?text=Hi%20Inanna!%20I%20have%20a%20question%20about%20your%20jewellery%20collection." target="_blank" class="floating-whatsapp" title="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

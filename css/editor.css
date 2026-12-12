@@ -1,0 +1,479 @@
+/* ── Editor Bar ───────────────────────────────────────────── */
+#editorBar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 44px;
+  background: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  z-index: 9000;
+  font-size: 11px;
+  letter-spacing: .1em;
+}
+#editorBar .eb-left {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+#editorBar .eb-left i { font-size: 13px; }
+#editorBar .eb-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+#editorBar .eb-btn {
+  color: rgba(255,255,255,.8);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font-size: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  background: none;
+  border: none;
+  transition: color .15s;
+}
+#editorBar .eb-btn:hover { color: #fff; }
+body.editor-active { padding-top: 44px; }
+
+/* Mini re-enable tab when editor is hidden */
+#editorResumeTab {
+  position: fixed;
+  top: 0; right: 1.5rem;
+  background: var(--accent);
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: .3rem .8rem;
+  cursor: pointer;
+  z-index: 9000;
+  border-radius: 0 0 4px 4px;
+  display: none;
+}
+#editorResumeTab.show { display: block; }
+
+/* ── Editable Text Elements ───────────────────────────────── */
+.editable-wrap {
+  position: relative;
+  display: inline;
+  cursor: pointer;
+}
+.editable-wrap.block { display: block; }
+
+.editable-wrap::after {
+  content: '\f303';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  position: absolute;
+  top: -8px; right: -8px;
+  width: 20px; height: 20px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity .15s;
+  pointer-events: none;
+  z-index: 10;
+}
+.editable-wrap:hover::after { opacity: 1; }
+.editable-wrap:hover > * { outline: 1.5px dashed var(--accent); outline-offset: 3px; }
+.editable-wrap:hover { outline: 1.5px dashed var(--accent); outline-offset: 3px; }
+
+/* ── Product Card Edit Overlay ────────────────────────────── */
+.product-card.editable-product { position: relative; }
+.product-card .edit-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity .2s;
+  z-index: 5;
+  pointer-events: none;
+}
+.product-card.editable-product:hover .edit-card-overlay {
+  opacity: 1;
+  pointer-events: all;
+}
+.edit-card-btn {
+  background: #fff;
+  color: var(--ink);
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: .55rem 1.2rem;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  transition: background .15s;
+}
+.edit-card-btn:hover { background: var(--bone); }
+
+/* Add product floating button on collection page */
+#editorAddProductBtn {
+  position: fixed;
+  bottom: 2rem; right: 2rem;
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: .75rem 1.4rem;
+  border: none;
+  cursor: pointer;
+  z-index: 8000;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  box-shadow: 0 4px 20px rgba(154,123,79,.4);
+}
+#editorAddProductBtn:hover { background: var(--ink); }
+
+/* ── Editor Slide-in Panel ────────────────────────────────── */
+#editorPanel {
+  position: fixed;
+  top: 0; right: -480px;
+  width: 460px;
+  max-width: 100vw;
+  height: 100vh;
+  background: var(--white);
+  border-left: 1px solid var(--line);
+  z-index: 8500;
+  display: flex;
+  flex-direction: column;
+  transition: right .3s cubic-bezier(.22,1,.36,1);
+  overflow: hidden;
+}
+#editorPanel.open { right: 0; }
+#editorPanelBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.3);
+  z-index: 8400;
+  display: none;
+}
+#editorPanelBackdrop.open { display: block; }
+
+.ep-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.ep-header h3 {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  font-weight: 400;
+}
+.ep-close {
+  font-size: 1.3rem;
+  color: var(--ink-3);
+  cursor: pointer;
+  background: none;
+  border: none;
+  line-height: 1;
+}
+.ep-close:hover { color: var(--ink); }
+
+.ep-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
+}
+
+.ep-footer {
+  display: flex;
+  gap: .75rem;
+  justify-content: flex-end;
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid var(--line);
+  flex-shrink: 0;
+}
+
+/* ── Image Mode Selector ──────────────────────────────────── */
+.image-mode-selector {
+  display: flex;
+  gap: .75rem;
+  margin-bottom: 1.25rem;
+}
+.image-mode-btn {
+  flex: 1;
+  padding: .7rem;
+  border: 1.5px solid var(--line);
+  background: var(--bone);
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  transition: all .15s;
+  color: var(--ink-2);
+}
+.image-mode-btn.active {
+  border-color: var(--accent);
+  background: #fff;
+  color: var(--accent);
+}
+
+/* Carousel preview strip */
+.carousel-preview {
+  display: flex;
+  gap: .5rem;
+  overflow-x: auto;
+  padding: .5rem 0;
+  margin-bottom: 1rem;
+}
+.carousel-preview img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+}
+.carousel-info {
+  font-size: 11px;
+  color: var(--ink-3);
+  letter-spacing: .05em;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+.carousel-info i { color: var(--accent); }
+
+/* Image picker grid (Choose One mode) */
+.image-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .5rem;
+  margin-bottom: 1rem;
+}
+.image-picker-item {
+  position: relative;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color .15s;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+.image-picker-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.image-picker-item.selected { border-color: var(--accent); }
+.image-picker-item.selected::after {
+  content: '\f00c';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  position: absolute;
+  bottom: 4px; right: 4px;
+  width: 20px; height: 20px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+.image-picker-empty {
+  font-size: 12px;
+  color: var(--ink-3);
+  text-align: center;
+  padding: 1.5rem;
+  border: 1px dashed var(--line);
+  grid-column: 1/-1;
+}
+
+/* ── Upload Zone ──────────────────────────────────────────── */
+.ep-section-label {
+  font-size: 10px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: .75rem;
+  margin-top: 1.5rem;
+  display: block;
+  padding-bottom: .5rem;
+  border-bottom: 1px solid var(--line);
+}
+.ep-section-label:first-child { margin-top: 0; }
+
+.upload-zone {
+  border: 1.5px dashed var(--line);
+  padding: 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all .15s;
+  background: var(--bone);
+  position: relative;
+}
+.upload-zone:hover, .upload-zone.drag-over {
+  border-color: var(--accent);
+  background: #fdf8f2;
+}
+.upload-zone input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+.upload-zone-label {
+  font-size: 12px;
+  color: var(--ink-3);
+  pointer-events: none;
+}
+.upload-zone-label i { font-size: 1.4rem; display: block; margin-bottom: .5rem; color: var(--accent); }
+.upload-zone-label strong { display: block; color: var(--ink-2); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+.upload-zone-label span { font-size: 10px; }
+
+.upload-previews {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: .75rem;
+}
+.upload-preview-item {
+  position: relative;
+  width: 64px; height: 64px;
+}
+.upload-preview-item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+.upload-preview-remove {
+  position: absolute;
+  top: -6px; right: -6px;
+  width: 18px; height: 18px;
+  background: var(--danger);
+  color: #fff;
+  font-size: 9px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.upload-progress {
+  font-size: 11px;
+  color: var(--accent);
+  margin-top: .5rem;
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+/* ── Form Helpers ─────────────────────────────────────────── */
+.discount-preview {
+  font-size: 11px;
+  color: var(--success);
+  font-weight: 600;
+  letter-spacing: .06em;
+  margin-top: .3rem;
+  min-height: 16px;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.toggle-row:last-child { border-bottom: none; }
+.toggle-row-label {
+  font-size: 12px;
+  letter-spacing: .04em;
+  color: var(--ink);
+}
+.toggle-row-label small {
+  display: block;
+  font-size: 10px;
+  color: var(--ink-3);
+  margin-top: .15rem;
+}
+
+/* ── Product Card Carousel (when display_mode = carousel) ─── */
+.product-card.carousel-mode .product-img-wrap {
+  overflow: hidden;
+}
+.product-card.carousel-mode .product-img {
+  animation: carouselSlide var(--carousel-duration, 4s) infinite;
+}
+@keyframes carouselSlide {
+  0%, 20% { opacity: 1; }
+  25%, 95% { opacity: 0; }
+  100% { opacity: 1; }
+}
+.carousel-imgs {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.carousel-imgs img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  animation: carouselFade var(--total, 4s) infinite;
+}
+
+/* ── Editor Toast ─────────────────────────────────────────── */
+#editorToast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--ink);
+  color: #fff;
+  padding: .7rem 1.5rem;
+  font-size: 11px;
+  letter-spacing: .06em;
+  z-index: 9999;
+  transition: transform .3s var(--ease);
+  pointer-events: none;
+  white-space: nowrap;
+}
+#editorToast.show { transform: translateX(-50%) translateY(0); }
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 520px) {
+  #editorPanel { width: 100vw; }
+  .image-picker-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Paused state (Exit Editor clicked) */
+.editable-wrap.editor-paused { cursor: default; }
+.editable-wrap.editor-paused::after { display: none; }
+.editable-wrap.editor-paused:hover > * { outline: none; }
+.editable-wrap.editor-paused:hover { outline: none; }
+.editable-product.editor-paused .edit-card-overlay { display: none !important; }

@@ -1,0 +1,679 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inanna | Luxury Anti-Tarnish Jewellery • 18K Gold Plated</title>
+  <meta name="description" content="Discover Inanna's waterproof, sweatproof, and hypoallergenic 18K gold plated anti-tarnish jewellery collection. Neck chains, earrings, cuffs, rings and bracelets." />
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="https://img.icons8.com/parakeet-line/48/D4AF37/diamond.png" />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/editor.css" />
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="container">
+      <div class="announcement-slider">
+        <div class="announcement-item">
+          <i class="fas fa-sparkles"></i>
+          <span data-edit-key="site.announcement" data-edit-type="text" data-edit-label="Announcement bar">LAUNCH OFFER: FREE PAN-INDIA SHIPPING ON ORDERS ABOVE ₹999</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        
+        <!-- Brand Logo -->
+        <a href="#hero" class="brand-logo-wrap">
+          <img src="/logo.svg" alt="Inanna Luxury Jewels" class="brand-logo-img" />
+          <div class="brand-logo-text">
+            Inanna
+            <span>Anti-Tarnish Jewels</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <ul class="nav-links">
+          <li><a href="#catalog" class="nav-link" data-edit-key="site.nav.shop" data-edit-type="text" data-edit-label="Nav: Shop">Shop</a></li>
+          <li><a href="#philosophy" class="nav-link" data-edit-key="site.nav.promise" data-edit-type="text" data-edit-label="Nav: Promise">Promise</a></li>
+          <li><a href="#how-to-order" class="nav-link" data-edit-key="site.nav.ordering" data-edit-type="text" data-edit-label="Nav: Ordering">Ordering</a></li>
+          <li><a href="#social" class="nav-link" data-edit-key="site.nav.community" data-edit-type="text" data-edit-label="Nav: Community">Community</a></li>
+          <li><a href="#care" class="nav-link" data-edit-key="site.nav.care" data-edit-type="text" data-edit-label="Nav: Care">Care</a></li>
+        </ul>
+
+        <!-- Header Action Icons -->
+        <div class="header-actions">
+          <button class="action-btn" id="accountBtn" title="My Account / Shipping Details">
+            <i class="far fa-user"></i>
+          </button>
+          
+          <button class="action-btn" id="wishlistCounterBtn" title="Wishlist">
+            <i class="far fa-heart"></i>
+          </button>
+
+          <button class="action-btn" id="cartTriggerBtn" title="Shopping Bag">
+            <i class="fas fa-shopping-bag"></i>
+            <span class="cart-counter" id="cartCounter" style="display: none;">0</span>
+          </button>
+
+          <!-- Hamburger: visible on mobile only -->
+          <button class="nav-hamburger" id="navHamburger" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile nav drawer -->
+  <div class="nav-drawer-backdrop" id="navDrawerBackdrop"></div>
+  <nav class="nav-drawer" id="navDrawer" aria-label="Mobile navigation">
+    <div class="nav-drawer-head">
+      <div class="brand-logo-text" style="font-size:20px">Inanna</div>
+      <button class="nav-drawer-close" id="navDrawerClose" aria-label="Close menu">&times;</button>
+    </div>
+    <ul class="nav-drawer-links">
+      <li><a href="#catalog">Shop</a></li>
+      <li><a href="#philosophy">Promise</a></li>
+      <li><a href="#how-to-order">Ordering</a></li>
+      <li><a href="#social">Community</a></li>
+      <li><a href="#care">Care</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section (Inspired by Weblium Jewelry Store Template) -->
+  <section class="hero-section" id="hero">
+    <div class="container">
+      <div class="hero-grid">
+        
+        <!-- Left Content -->
+        <div class="hero-content">
+          <div class="hero-badge" data-edit-key="home.hero.badge" data-edit-type="text" data-edit-label="Hero badge">New season · 18K gold PVD</div>
+          <h1 class="hero-title" data-edit-key="home.hero.title" data-edit-type="richtext" data-edit-label="Hero title">
+            Jewellery that <span class="gold-text">never fades</span>
+          </h1>
+          <p class="hero-subtitle" data-edit-key="home.hero.subtitle" data-edit-type="text" data-edit-label="Hero subtitle">
+            Waterproof, sweatproof and hypoallergenic pieces made for every day. Wear them in, never take them off.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#catalog" class="btn-gold" data-edit-key="home.hero.cta1.text" data-edit-type="text" data-edit-label="Hero button 1">Shop the collection</a>
+            <a href="#philosophy" class="btn-outline" data-edit-key="home.hero.cta2.text" data-edit-type="text" data-edit-label="Hero button 2">Our promise</a>
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="hero-stats">
+            <div class="stat-item">
+              <h4>50+</h4>
+              <p>Curated Designs</p>
+            </div>
+            <div class="stat-item">
+              <h4>100%</h4>
+              <p>Anti-Tarnish</p>
+            </div>
+            <div class="stat-item">
+              <h4>365</h4>
+              <p>Days Color Lock</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Hero Visual Banner -->
+        <div class="hero-banner-wrap">
+          <div class="hero-banner-card">
+            <img src="/assets/IMG_3442.PNG" alt="Inanna Divina Mother-of-Pearl Luxury Gold Necklace" class="hero-img" data-edit-key="home.hero.image" data-edit-type="image" data-edit-label="Hero image" />
+            <div class="hero-card-floating">
+              <div class="floating-text">
+                <h5>Inanna Signature Gold</h5>
+                <p>Waterproof â€¢ Sweatproof â€¢ Skin-Safe</p>
+              </div>
+              <a href="#catalog" class="btn-gold" style="padding: 0.5rem 1.2rem; font-size: 0.75rem;">
+                Shop Now
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Badges Ribbon -->
+  <section class="trust-ribbon">
+    <div class="container">
+      <div class="trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon"><i class="fas fa-shield-alt"></i></div>
+          <div class="trust-info">
+            <h5>Anti-Tarnish Guarantee</h5>
+            <p>Never turns green or black</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon"><i class="fas fa-tint-slash"></i></div>
+          <div class="trust-info">
+            <h5>100% Waterproof</h5>
+            <p>Shower, swim & workout safe</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon"><i class="fas fa-feather-alt"></i></div>
+          <div class="trust-info">
+            <h5>Hypoallergenic</h5>
+            <p>Nickel-free for sensitive skin</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon"><i class="fas fa-truck-fast"></i></div>
+          <div class="trust-info">
+            <h5>Free Shipping > â‚¹999</h5>
+            <p>Fast Pan-India delivery</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Catalog Section -->
+  <section class="catalog-section" id="catalog">
+    <div class="container">
+      
+      <div class="section-header">
+        <span class="section-tag" data-edit-key="home.catalog.tag" data-edit-type="text" data-edit-label="Catalog tag">Shop by category</span>
+        <h2 class="section-title" data-edit-key="home.catalog.title" data-edit-type="text" data-edit-label="Catalog title">The collections</h2>
+      </div>
+
+      <!-- Collection browser -->
+      <div class="collection-rail" aria-label="Shop jewellery collections">
+        <a class="collection-tile" data-category="all" href="collection.html?category=all">
+          <img src="/assets/IMG_3442.PNG" alt="Inanna jewellery collection" data-edit-key="collection.all.tileImage" data-edit-type="image" data-edit-label="All · tile image" />
+          <span class="collection-index">01</span>
+          <strong data-edit-key="collection.all.tileTitle" data-edit-type="text" data-edit-label="All · title">All jewellery</strong>
+          <small data-edit-key="collection.all.tileSubtitle" data-edit-type="text" data-edit-label="All · subtitle">Everyday icons & new arrivals</small>
+          <em>View collection <i class="fas fa-arrow-right"></i></em>
+        </a>
+        <a class="collection-tile" data-category="necklaces" href="collection.html?category=necklaces">
+          <img src="/assets/IMG_3439.PNG" alt="Chains and pendants" data-edit-key="collection.necklaces.tileImage" data-edit-type="image" data-edit-label="Necklaces · tile image" />
+          <span class="collection-index">02</span>
+          <strong data-edit-key="collection.necklaces.tileTitle" data-edit-type="text" data-edit-label="Necklaces · title">Chains & pendants</strong>
+          <small data-edit-key="collection.necklaces.tileSubtitle" data-edit-type="text" data-edit-label="Necklaces · subtitle">Layering pieces & lockets</small>
+          <em>View collection <i class="fas fa-arrow-right"></i></em>
+        </a>
+        <a class="collection-tile" data-category="earrings" href="collection.html?category=earrings">
+          <img src="/assets/IMG_3428.PNG" alt="Earrings and huggies" data-edit-key="collection.earrings.tileImage" data-edit-type="image" data-edit-label="Earrings · tile image" />
+          <span class="collection-index">03</span>
+          <strong data-edit-key="collection.earrings.tileTitle" data-edit-type="text" data-edit-label="Earrings · title">Earrings</strong>
+          <small data-edit-key="collection.earrings.tileSubtitle" data-edit-type="text" data-edit-label="Earrings · subtitle">Huggies, hoops & studs</small>
+          <em>View collection <i class="fas fa-arrow-right"></i></em>
+        </a>
+        <a class="collection-tile" data-category="rings" href="collection.html?category=rings">
+          <img src="/assets/IMG_3435.PNG" alt="Statement rings" data-edit-key="collection.rings.tileImage" data-edit-type="image" data-edit-label="Rings · tile image" />
+          <span class="collection-index">04</span>
+          <strong data-edit-key="collection.rings.tileTitle" data-edit-type="text" data-edit-label="Rings · title">Rings</strong>
+          <small data-edit-key="collection.rings.tileSubtitle" data-edit-type="text" data-edit-label="Rings · subtitle">Stacking & statement styles</small>
+          <em>View collection <i class="fas fa-arrow-right"></i></em>
+        </a>
+        <a class="collection-tile" data-category="bracelets" href="collection.html?category=bracelets">
+          <img src="/assets/IMG_3434.PNG" alt="Bracelets and anklets" data-edit-key="collection.bracelets.tileImage" data-edit-type="image" data-edit-label="Bracelets · tile image" />
+          <span class="collection-index">05</span>
+          <strong data-edit-key="collection.bracelets.tileTitle" data-edit-type="text" data-edit-label="Bracelets · title">Bracelets</strong>
+          <small data-edit-key="collection.bracelets.tileSubtitle" data-edit-type="text" data-edit-label="Bracelets · subtitle">Wrist & anklet layers</small>
+          <em>View collection <i class="fas fa-arrow-right"></i></em>
+        </a>
+        <a class="collection-tile" data-category="cuffs" href="collection.html?category=cuffs">
+          <img src="/assets/IMG_3433.PNG" alt="Cuffs and bangles" data-edit-key="collection.cuffs.tileImage" data-edit-type="image" data-edit-label="Cuffs · tile image" />
+          <span class="collection-index">06</span>
+          <strong data-edit-key="collection.cuffs.tileTitle" data-edit-type="text" data-edit-label="Cuffs · title">Cuffs & bangles</strong>
+          <small data-edit-key="collection.cuffs.tileSubtitle" data-edit-type="text" data-edit-label="Cuffs · subtitle">Polished sculptural forms</small>
+          <em>View collection <i class="fas fa-arrow-right"></i></em>
+        </a>
+        <a class="collection-tile collection-coming-soon" href="collection.html?category=nosepins" aria-label="Nosepins coming soon">
+          <img src="/assets/IMG_3444.PNG" alt="Nosepins coming soon" data-edit-key="collection.nosepins.tileImage" data-edit-type="image" data-edit-label="Nosepins · tile image" />
+          <span class="collection-index">07</span>
+          <strong data-edit-key="collection.nosepins.tileTitle" data-edit-type="text" data-edit-label="Nosepins · title">Nosepins</strong>
+          <small data-edit-key="collection.nosepins.tileSubtitle" data-edit-type="text" data-edit-label="Nosepins · subtitle">Coming soon</small>
+          <em>Join the edit <i class="fas fa-arrow-right"></i></em>
+        </a>
+        <a class="collection-tile collection-coming-soon" href="collection.html?category=hipchains" aria-label="Hip chains coming soon">
+          <img src="/assets/IMG_3443.PNG" alt="Hip chains coming soon" data-edit-key="collection.hipchains.tileImage" data-edit-type="image" data-edit-label="Hip chains · tile image" />
+          <span class="collection-index">08</span>
+          <strong data-edit-key="collection.hipchains.tileTitle" data-edit-type="text" data-edit-label="Hip chains · title">Hip chains</strong>
+          <small data-edit-key="collection.hipchains.tileSubtitle" data-edit-type="text" data-edit-label="Hip chains · subtitle">Coming soon</small>
+          <em>Join the edit <i class="fas fa-arrow-right"></i></em>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Brand Philosophy & Anti-Tarnish Feature Section -->
+  <section class="feature-section" id="philosophy">
+    <div class="container">
+      <div class="feature-grid">
+        
+        <div class="feature-img-box">
+          <img src="/assets/IMG_3445.PNG" alt="Inanna Anti-Tarnish Craftsmanship" class="feature-img" data-edit-key="home.feature.image" data-edit-type="image" data-edit-label="Feature image" />
+          <div class="feature-badge-stamp">
+            <span>18K</span>
+            <span>Gold PVD</span>
+          </div>
+        </div>
+
+        <div class="feature-content">
+          <span class="section-tag" style="color: var(--gold-400);" data-edit-key="home.feature.tag" data-edit-type="text" data-edit-label="Feature tag">Why Inanna?</span>
+          <h2 data-edit-key="home.feature.title" data-edit-type="text" data-edit-label="Feature title">Jewellery You Never Have To Take Off</h2>
+          <p data-edit-key="home.feature.body" data-edit-type="richtext" data-edit-label="Feature body">
+            Traditional fashion jewellery tarnishes, fades, and discolors your skin after a few wears. At Inanna, every piece is built on surgical-grade 316L stainless steel and treated with state-of-the-art Physical Vapor Deposition (PVD) 18K gold coating.
+          </p>
+
+          <ul class="feature-checklist" data-edit-key="home.feature.checklist" data-edit-type="list" data-edit-label="Feature checklist">
+            <li>10x stronger than standard electroplating</li>
+            <li>Sweatproof during workouts</li>
+            <li>Safe from perfumes &amp; lotions</li>
+            <li>100% Nickel-free &amp; Lead-free</li>
+          </ul>
+
+          <a href="#catalog" class="btn-gold" data-edit-key="home.feature.cta.text" data-edit-type="text" data-edit-label="Feature button">
+            Shop The Anti-Tarnish Range
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- How To Order Flow Guide -->
+  <section class="order-guide-section" id="how-to-order">
+    <div class="container">
+      
+      <div class="section-header">
+        <span class="section-tag" data-edit-key="home.order.tag" data-edit-type="text" data-edit-label="Order tag">Effortless Shopping</span>
+        <h2 class="section-title" data-edit-key="home.order.title" data-edit-type="text" data-edit-label="Order title">How To Place Your Order</h2>
+        <p class="section-subtitle" data-edit-key="home.order.subtitle" data-edit-type="text" data-edit-label="Order subtitle">
+          Direct, personal, and 100% secure through WhatsApp and Google Pay.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h4>Browse & Select</h4>
+          <p>Pick your favourite anti-tarnish pieces and add them to your shopping bag.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h4>Enter Address</h4>
+          <p>Fill in your delivery address, WhatsApp number, and preferred payment mode.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h4>Confirm via WhatsApp</h4>
+          <p>Click confirm to automatically dispatch your itemized invoice to our WhatsApp.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">4</div>
+          <h4>Pay via GPay & Ship</h4>
+          <p>Complete payment via Google Pay/UPI request and receive your tracking number.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Social Feed & Community -->
+  <section class="social-showcase-section" id="social">
+    <div class="container">
+      
+      <div class="section-header">
+        <span class="section-tag" data-edit-key="home.social.tag" data-edit-type="text" data-edit-label="Social tag">Join The Community</span>
+        <h2 class="section-title" data-edit-key="home.social.title" data-edit-type="text" data-edit-label="Social title">Styled by You on Instagram</h2>
+        <p class="section-subtitle" data-edit-key="home.social.subtitle" data-edit-type="text" data-edit-label="Social subtitle">
+          Tag @inanna_jewels to be featured on our official channel.
+        </p>
+      </div>
+
+      <div class="social-strip-grid">
+        <div class="social-card">
+          <img src="/assets/IMG_3437.PNG" alt="Inanna Flora Tulip Bloom Set" />
+          <div class="social-overlay">
+            <i class="fab fa-instagram"></i>
+            <span>@inanna_jewels</span>
+          </div>
+        </div>
+        <div class="social-card">
+          <img src="/assets/IMG_3438.PNG" alt="Inanna Emerald Queen Drop Huggies" />
+          <div class="social-overlay">
+            <i class="fab fa-youtube"></i>
+            <span>Watch Unboxing</span>
+          </div>
+        </div>
+        <div class="social-card">
+          <img src="/assets/IMG_3440.PNG" alt="Inanna Opaline Teardrop Necklace" />
+          <div class="social-overlay">
+            <i class="fab fa-instagram"></i>
+            <span>Daily Stacks</span>
+          </div>
+        </div>
+        <div class="social-card">
+          <img src="/assets/IMG_3427.PNG" alt="Inanna Blossom Opal Tassel Set" />
+          <div class="social-overlay">
+            <i class="fab fa-instagram"></i>
+            <span>Customer Love</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Care Instructions Section -->
+  <section class="catalog-section" id="care" style="background: var(--bg-cream); padding: 4rem 0;">
+    <div class="container">
+      <div class="section-header" style="margin-bottom: 2rem;">
+        <span class="section-tag" data-edit-key="home.care.tag" data-edit-type="text" data-edit-label="Care tag">Longevity &amp; Care</span>
+        <h2 class="section-title" data-edit-key="home.care.title" data-edit-type="text" data-edit-label="Care title">Jewelry Care Guide</h2>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; max-width: 960px; margin: 0 auto;">
+        <div style="background: #fff; padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+          <h4 style="font-size: 1.1rem; color: var(--primary-wine); margin-bottom: 0.5rem;">
+            <i class="fas fa-shower" style="color: var(--gold-600);"></i> Water & Showers
+          </h4>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">
+            Our 18K PVD pieces are 100% waterproof. You can wear them during daily showers, gym sessions, and beach visits without fading.
+          </p>
+        </div>
+
+        <div style="background: #fff; padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+          <h4 style="font-size: 1.1rem; color: var(--primary-wine); margin-bottom: 0.5rem;">
+            <i class="fas fa-spray-can" style="color: var(--gold-600);"></i> Perfumes & Chemicals
+          </h4>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">
+            While resistant to everyday sprays, letting perfumes dry for 1-2 minutes before wearing preserves maximum shine for years.
+          </p>
+        </div>
+
+        <div style="background: #fff; padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+          <h4 style="font-size: 1.1rem; color: var(--primary-wine); margin-bottom: 0.5rem;">
+            <i class="fas fa-box-open" style="color: var(--gold-600);"></i> Storage
+          </h4>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">
+            Store your jewellery in the complimentary Inanna velvet pouch provided with every order to prevent surface scratches.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <div class="footer-brand">
+          <h3>Inanna</h3>
+          <p data-edit-key="site.footer.brandBlurb" data-edit-type="richtext" data-edit-label="Footer blurb">
+            Luxury 18K gold plated anti-tarnish jewellery designed for effortless everyday wear. Waterproof, sweatproof, and hypoallergenic.
+          </p>
+          <div class="footer-social-links">
+            <a href="https://instagram.com" target="_blank" class="footer-social-btn"><i class="fab fa-instagram"></i></a>
+            <a href="https://youtube.com" target="_blank" class="footer-social-btn"><i class="fab fa-youtube"></i></a>
+            <a href="https://wa.me/919876543210" target="_blank" class="footer-social-btn"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h5>Collections</h5>
+          <ul class="footer-links">
+            <li><a href="#catalog">Neck Chains & Pendants</a></li>
+            <li><a href="#catalog">Earrings & Huggies</a></li>
+            <li><a href="#catalog">Hand Cuffs & Bangles</a></li>
+            <li><a href="#catalog">Statement Rings</a></li>
+            <li><a href="#catalog">Bracelets & Anklets</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul class="footer-links">
+            <li><a href="#philosophy">Anti-Tarnish Promise</a></li>
+            <li><a href="#how-to-order">How To Order</a></li>
+            <li><a href="#care">Jewellery Care Guide</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Customer Care</h5>
+          <p style="font-size: 0.85rem; color: rgba(250, 247, 242, 0.7); margin-bottom: 0.8rem;">
+            Have questions about an order or custom sizing?
+          </p>
+          <a href="https://wa.me/919876543210" target="_blank" class="btn-gold" style="padding: 0.6rem 1.2rem; font-size: 0.8rem;">
+            <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+          </a>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <div data-edit-key="site.footer.copyright" data-edit-type="text" data-edit-label="Footer copyright">© 2026 Inanna Jewellery. All Rights Reserved. Handcrafted with Love.</div>
+        <div data-edit-key="site.footer.tagline" data-edit-type="text" data-edit-label="Footer tagline">Anti-Tarnish • 18K Gold Plated • Waterproof</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Shopping Cart Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h3><i class="fas fa-shopping-bag"></i> Your Jewellery Bag</h3>
+      <button class="drawer-close-btn" id="cartCloseBtn">&times;</button>
+    </div>
+
+    <!-- Free Shipping Meter -->
+    <div class="shipping-meter-wrap">
+      <div id="meterText">Add items to unlock <strong>FREE Shipping</strong></div>
+      <div class="meter-progress">
+        <div class="meter-fill" id="meterFill" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <!-- Cart Items List -->
+    <div class="drawer-body" id="cartItemsList">
+      <!-- Items dynamically populated -->
+    </div>
+
+    <!-- Cart Footer & Checkout -->
+    <div class="drawer-footer">
+      <label class="gift-wrap-toggle">
+        <input type="checkbox" id="giftWrapCheckbox" />
+        <span>Add Luxury Gift Box Packaging (+â‚¹49)</span>
+      </label>
+
+      <div class="summary-row">
+        <span>Bag Subtotal:</span>
+        <span id="cartSubtotal">â‚¹0</span>
+      </div>
+      <div class="summary-row">
+        <span>Estimated Delivery:</span>
+        <span id="cartShipping">â‚¹79</span>
+      </div>
+      <div class="summary-row total">
+        <span>Total Payable:</span>
+        <span id="cartTotal">â‚¹0</span>
+      </div>
+
+      <button class="btn-gold" id="proceedCheckoutBtn" style="width: 100%; justify-content: center; margin-top: 1rem;">
+        Proceed to Checkout <i class="fas fa-arrow-right"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Checkout & Address Capture Modal -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Complete Delivery Details</h3>
+        <button class="modal-close" id="checkoutModalClose">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="checkoutForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Full Name *</label>
+              <input type="text" class="form-control" name="customerName" required placeholder="e.g. Priya Sharma" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">WhatsApp Number *</label>
+              <input type="tel" class="form-control" name="customerPhone" required placeholder="e.g. 9876543210" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Email Address (Optional)</label>
+            <input type="email" class="form-control" name="customerEmail" placeholder="e.g. priya@gmail.com" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Flat / House No / Street Address *</label>
+            <input type="text" class="form-control" name="customerAddress" required placeholder="e.g. Flat 402, Lotus Towers, 12th Main Road" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">City *</label>
+              <input type="text" class="form-control" name="customerCity" required placeholder="e.g. Bengaluru" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">State *</label>
+              <input type="text" class="form-control" name="customerState" required placeholder="e.g. Karnataka" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Pincode *</label>
+            <input type="text" class="form-control" name="customerPincode" required placeholder="e.g. 560038" />
+          </div>
+
+          <!-- Payment Mode Selection -->
+          <div class="form-group">
+            <label class="form-label">Preferred Payment Mode *</label>
+            <div class="payment-options-grid">
+              <label class="payment-radio-card active">
+                <input type="radio" name="paymentMode" value="Google Pay / GPay" checked />
+                <i class="fab fa-google-pay"></i>
+                <span>Google Pay (GPay)</span>
+              </label>
+              <label class="payment-radio-card">
+                <input type="radio" name="paymentMode" value="PhonePe / Paytm UPI" />
+                <i class="fas fa-mobile-alt"></i>
+                <span>PhonePe / Paytm</span>
+              </label>
+              <label class="payment-radio-card">
+                <input type="radio" name="paymentMode" value="Direct Bank Transfer" />
+                <i class="fas fa-university"></i>
+                <span>Bank Transfer</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Special Order Instructions / Ring Sizing</label>
+            <textarea class="form-control" name="orderNotes" rows="2" placeholder="e.g. Ring size US 7, gift note: Happy Birthday!"></textarea>
+          </div>
+
+          <button type="submit" class="btn-gold" style="width: 100%; justify-content: center; padding: 1rem; font-size: 0.95rem;">
+            <i class="fab fa-whatsapp"></i> Confirm & Open WhatsApp Bill
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick View Product Modal -->
+  <div class="modal-overlay" id="quickViewModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Product Details</h3>
+        <button class="modal-close" id="quickViewClose">&times;</button>
+      </div>
+      <div class="modal-body" id="quickViewContent">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Confirmation Modal -->
+  <div class="modal-overlay" id="orderSuccessModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Order Confirmation</h3>
+        <button class="modal-close" id="orderSuccessClose">&times;</button>
+      </div>
+      <div class="modal-body" id="orderSuccessContent">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Account / Profile Modal -->
+  <div class="modal-overlay" id="accountModal">
+    <div class="modal-card" style="max-width: 500px;">
+      <div class="modal-header">
+        <h3>My Inanna Profile</h3>
+        <button class="modal-close" id="accountModalClose">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="accountForm">
+          <div class="form-group">
+            <label class="form-label">Your Name</label>
+            <input type="text" class="form-control" name="accName" placeholder="Enter your name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">WhatsApp Phone Number</label>
+            <input type="tel" class="form-control" name="accPhone" placeholder="Enter WhatsApp number" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-control" name="accEmail" placeholder="Enter your email" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Default Shipping Address</label>
+            <textarea class="form-control" name="accAddress" rows="3" placeholder="Full address with city, state & pincode"></textarea>
+          </div>
+          <button type="submit" class="btn-gold" style="width: 100%; justify-content: center;">
+            Save Details
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Quick Connect Button -->
+  <a href="https://wa.me/919876543210?text=Hi%20Inanna!%20I%20have%20a%20question%20about%20your%20jewellery%20collection." target="_blank" class="floating-whatsapp" title="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- Application Script -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

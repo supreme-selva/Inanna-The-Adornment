@@ -1,0 +1,79 @@
+INANNA STATIC SITE - QUICK SETUP
+=================================
+
+1. SUPABASE SETUP (5 minutes)
+   - Go to https://supabase.com and create account
+   - Create new project (wait 2 mins for setup)
+   - Go to SQL Editor
+   - Copy/paste contents of supabase/schema.sql and run
+   - Go to Storage > Create bucket "inanna-products" > Make public
+   - Upload all images from assets/images/ to bucket
+   - Copy image URLs from bucket
+   - Edit supabase/seed.sql - replace YOUR_SUPABASE_URL with actual URLs
+   - Run seed.sql in SQL Editor
+   - Go to Project Settings > API
+   - Copy "Project URL" and "anon public" key
+
+2. UPDATE CONFIG (1 minute)
+   - Open js/config.js
+   - Replace SUPABASE_URL with your Project URL
+   - Replace SUPABASE_ANON_KEY with your anon key
+   - Save file
+
+3. TEST LOCALLY (1 minute)
+   Open terminal in this folder and run:
+   
+   python3 -m http.server 8000
+   
+   Visit: http://localhost:8000
+   
+   Should see homepage with products!
+
+4. DEPLOY (2 minutes)
+   
+   Option A - Netlify (easiest):
+   - Go to netlify.com/drop
+   - Drag entire inanna-static folder
+   - Done! Get a URL like: https://your-site.netlify.app
+   
+   Option B - Vercel:
+   - Install: npm i -g vercel
+   - Run: vercel
+   - Follow prompts
+   
+   Option C - GitHub Pages:
+   - Create repo on GitHub
+   - git init
+   - git add .
+   - git commit -m "Deploy"
+   - git branch -M main
+   - git remote add origin YOUR_REPO_URL
+   - git push -u origin main
+   - Enable Pages in repo settings
+
+TROUBLESHOOTING
+===============
+
+- "Products not loading": Check Supabase URL/key in js/config.js
+- "Images not showing": Update image URLs in Supabase products table
+- "Local server not working": Try: python -m http.server 8000
+- "Supabase errors": Check RLS policies are enabled in schema.sql
+
+MANAGING PRODUCTS
+=================
+
+1. Go to Supabase Dashboard
+2. Click "Table Editor"
+3. Select "products" table
+4. Click "+ Insert row" or edit existing
+5. Changes are live immediately!
+
+NO CODING NEEDED FOR PRODUCT UPDATES!
+
+WHAT'S DIFFERENT?
+=================
+
+Before: Express server + 2000 line JavaScript + 50 dependencies
+After: Pure HTML + Modular JS + Supabase + ZERO dependencies
+
+Same look, same feel, easier to maintain!
